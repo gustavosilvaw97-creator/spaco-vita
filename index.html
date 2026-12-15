@@ -96,7 +96,7 @@ section{padding:110px 0}
 .card .ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:#ddd}
 .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .card:hover .ph img{transform:scale(1.05)}
-.card .code{position:absolute;top:14px;left:14px;background:var(--y);color:var(--ink);font-weight:700;font-size:12px;padding:5px 10px;border-radius:6px}
+.card .code{position:absolute;bottom:12px;right:12px;z-index:4;background:var(--y);color:var(--ink);font-weight:700;font-size:12px;padding:5px 10px;border-radius:6px}
 .card .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
 .card h3{font-weight:500;font-size:18px;line-height:1.3}
 .card .where{font-size:13px;color:var(--g);margin-top:4px}
@@ -117,6 +117,38 @@ section{padding:110px 0}
 .feature dt{color:var(--g2)}
 .feature .link{color:var(--y)}
 .feature .warn{margin-top:18px;font-size:13px;color:var(--g2);border-left:3px solid var(--y);padding-left:12px}
+
+.feature .ph{position:relative;min-height:0;background:none;overflow:hidden}
+.feature .ph>img{width:100%;height:100%;object-fit:cover;display:block}
+.hot{position:absolute;left:50%;top:37%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--y);box-shadow:0 0 0 4px rgba(243,192,4,.35);z-index:3}
+.hot:after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--y);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:1}100%{transform:scale(2.6);opacity:0}}
+.ph svg.ln{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.tag{position:absolute;left:58%;top:56%;width:38%;max-width:270px;background:#fff;color:var(--ink);border-radius:14px;padding:10px;display:flex;gap:12px;align-items:center;z-index:3;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.tag:before{content:"";position:absolute;left:-7px;top:22px;width:14px;height:14px;background:#fff;transform:rotate(45deg);border-radius:2px}
+.tag img{width:74px;height:74px;object-fit:cover;border-radius:8px;flex:0 0 auto;cursor:zoom-in}
+.tag .tk{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#9b7a00;font-weight:500}
+.tag .tn{font-weight:700;font-size:14px;line-height:1.2;margin-top:2px}
+.tag .ts{font-size:11.5px;color:var(--g);margin-top:3px;line-height:1.35}
+.swatch{display:flex;gap:16px;align-items:center;margin-top:18px;background:#2a2a2a;border-radius:14px;padding:12px}
+.swatch img{width:86px;height:70px;object-fit:cover;border-radius:10px;cursor:zoom-in}
+.swatch b{display:block;font-weight:500}
+.swatch span{font-size:12.5px;color:var(--g2)}
+
+.ph .ln{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.ph .ln line{stroke:#F3C004;stroke-width:2px;stroke-dasharray:5 4}
+.card .ph .hot{width:11px;height:11px;margin:-5.5px 0 0 -5.5px;box-shadow:0 0 0 3px rgba(255,255,255,.85)}
+.ctag{position:absolute;width:54%;background:rgba(255,255,255,.96);border-radius:12px;padding:8px;display:flex;gap:10px;align-items:center;z-index:3;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.ctag .sw,.tag .sw{flex:0 0 auto;width:58px;height:58px;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.ctag .tk{font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:#9b7a00;font-weight:500}
+.ctag .tn{font-weight:700;font-size:12.5px;line-height:1.2;margin-top:1px;color:var(--ink)}
+.ctag .ts{font-size:10.5px;color:var(--g);line-height:1.3;margin-top:2px}
+.sw-gold{background:linear-gradient(135deg,#7d5c14 0%,#e9c66a 18%,#fff4c8 30%,#c99a3a 45%,#8f6a1e 55%,#f3d98c 70%,#fffbe6 78%,#b98a2e 90%,#6f5012 100%)}
+.sw-black{background:radial-gradient(circle at 30% 25%,#3a3a3a,#161616 70%)}
+.sw-frost{background:linear-gradient(135deg,#f4f7f8,#d7dfe2 45%,#eef2f3 60%,#c9d2d6);position:relative;overflow:hidden}
+.sw-floor{background:linear-gradient(90deg,#c9a04a 0 9%,#6b4a33 9% 91%,#c9a04a 91%);position:relative;overflow:hidden}
+.sw-floor:after{content:"";position:absolute;left:30%;top:28%;width:40%;height:40%;border-left:3px solid #d8b25a;border-top:3px solid #d8b25a;transform:rotate(45deg)}
+.sw-acm{background:url(img/acm-dourado.jpg) center/cover}
 
 /* gallery */
 .gal{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:40px}
@@ -189,7 +221,12 @@ footer .logos .sep{width:1px;height:34px;background:#333}
 @media(max-width:900px){
  header.nav nav{display:none}
  .about .grid,.feature{grid-template-columns:1fr}
- .feature .ph{min-height:280px}
+ .feature .ph{min-height:0}
+ .feature .ph svg.ln,.feature .hot{display:none}
+ .feature .ph{overflow:visible}
+ .feature .ph>img{height:auto}
+ .tag{position:relative;left:auto;top:auto;width:auto;max-width:none;margin:-34px 14px 4px;}
+ .tag:before{display:none}
  .inv .opts,.conds{grid-template-columns:1fr}
  .gal{grid-template-columns:1fr 1fr}.gal .w2,.gal .w3{grid-column:span 1}
  .credit{grid-template-columns:1fr}
@@ -197,6 +234,10 @@ footer .logos .sep{width:1px;height:34px;background:#333}
  .total{flex-direction:column;align-items:flex-start}
 }
 @media(max-width:520px){
+ .ctag{width:62%;padding:6px;gap:8px}
+ .ctag .sw{width:42px;height:42px}
+ .ctag .ts{display:none}
+ .ctag .tn{font-size:12px}
  .hero{display:block;min-height:0;background:var(--ink)}
  .hero .bg{position:relative;height:58vh;background-position:40% 35%;animation:none;transform:none}
  .hero .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,14,.45) 0%,rgba(14,14,14,0) 25%,rgba(14,14,14,0) 70%,var(--ink) 100%)}
@@ -232,7 +273,7 @@ footer .logos .sep{width:1px;height:34px;background:#333}
 
 <header class="nav" id="nav">
   <div class="brand"><img class="olli" src="img/olli.png" alt="OLLI"><span class="sep"></span><img class="obra" src="img/obra.png" alt="Obra"></div>
-  <nav><a href="#projeto">O projeto</a><a href="#interno">Interno</a><a href="#externo">Externo</a><a href="#galeria">Galeria</a><a href="#investimento">Investimento</a></nav>
+  <nav><a href="#projeto">O projeto</a><a href="#interno">Interno</a><a href="#externo">Externo</a><a href="#investimento">Investimento</a></nav>
   <a class="btn btn-y cta" href="#investimento">Ver valores</a>
 </header>
 
@@ -258,7 +299,7 @@ footer .logos .sep{width:1px;height:34px;background:#333}
       <p class="lead">O projeto arquitetônico e de interiores do Spaço Vita foi desenvolvido pela Obra Arq | Eng | Design. A OLLI produz e instala a comunicação visual prevista nele, seguindo as medidas, os materiais e as posições do projeto executivo.</p>
       <div style="margin-top:22px">
         <span class="pill"><i></i>Interno: acrílico, dourados em acrílico espelhado</span>
-        <span class="pill out"><i></i>Externo: ACM dourado metálico</span>
+        <span class="pill out"><i></i>Externo: ACM dourado metalizado</span>
         <span class="pill"><i></i>Sem iluminação</span>
       </div>
       <div class="credit">
@@ -288,34 +329,28 @@ footer .logos .sep{width:1px;height:34px;background:#333}
       <h2>A fachada que apresenta<br>o Spaço Vita para a rua.</h2>
     </div>
     <div class="feature reveal">
-      <div class="ph" role="img" aria-label="Fachada do Spaço Vita"></div>
+      <div class="ph">
+        <img src="img/hero.jpg" alt="Fachada do Spaço Vita" loading="lazy">
+        <svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="50" y1="37" x2="58" y2="61" stroke="#F3C004" stroke-width=".5" stroke-dasharray="1.6 1.2" vector-effect="non-scaling-stroke" style="stroke-width:2px"/></svg>
+        <span class="hot"></span>
+        <div class="tag"><img src="img/acm-dourado.jpg" alt="Amostra de ACM dourado metalizado" data-lb="img/acm-dourado.jpg" data-cap="Amostra da chapa - ACM dourado metalizado, 3 mm" style="width:84px;height:84px"><div><div class="tk">Material do logo</div><div class="tn">ACM dourado metalizado</div><div class="ts">Chapa 3 mm · acabamento fosco · letra caixa 5 cm</div></div></div>
+      </div>
       <div class="body">
         <span class="eyebrow">CV-08</span>
         <h3>Logo da fachada em letra caixa</h3>
         <p style="color:var(--g2);font-size:14px">Estrela, “SPAÇO VITA” e “STUDIO PERSONAL” em ACM, com 5 cm de avanço.</p>
         <dl>
           <dt>Material</dt><dd>ACM 3 mm</dd>
-          <dt>Cor</dt><dd>Dourado metálico (fosco)</dd>
+          <dt>Cor</dt><dd>Dourado metalizado (fosco)</dd>
           <dt>Conjunto</dt><dd>aprox. 4,11 × 1,32 m</dd>
           <dt>“SPAÇO VITA”</dt><dd>2,71 × 0,46 m</dd>
           <dt>Estrela</dt><dd>1,23 m de largura</dd>
           <dt>Instalação</dt><dd>Em altura, inclusa</dd>
         </dl>
         <div style="margin-top:18px"><button class="link" data-lb="img/d08.jpg" data-cap="CV-08 · Logo em ACM - detalhe do projeto (prancha 12)">Ver detalhe técnico →</button></div>
-        <p class="warn">Na área externa não usamos dourado espelhado: o dourado metálico fosco resiste melhor ao sol e não reflete.</p>
+        <p class="warn">Na área externa não usamos dourado espelhado: o dourado metalizado fosco resiste melhor ao sol e não reflete.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="dark" id="galeria" style="padding-top:0">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="eyebrow">04 — Galeria</div>
-      <h2>O projeto pronto.</h2>
-      <p class="lead">Imagens do projeto arquitetônico da Obra Arq | Eng | Design.</p>
-    </div>
-    <div class="gal reveal" id="gal"></div>
   </div>
 </section>
 
@@ -347,7 +382,7 @@ footer .logos .sep{width:1px;height:34px;background:#333}
         <ul>
           <li>Estrela em letra caixa de ACM</li>
           <li>“SPAÇO VITA” e “STUDIO PERSONAL” em letra caixa de ACM</li>
-          <li>ACM 3 mm dourado metálico, 5 cm de avanço</li>
+          <li>ACM 3 mm dourado metalizado, 5 cm de avanço</li>
           <li>Instalação na fachada com gabarito</li>
         </ul>
       </button>
@@ -421,25 +456,34 @@ footer .logos .sep{width:1px;height:34px;background:#333}
 const WA='5562999005775';
 const PRICES={int:7800,ext:6900};
 const fmt=v=>'R$ '+v.toLocaleString('pt-BR');
+const MAT={gold:['sw-gold','Acrílico dourado espelhado'],black:['sw-black','Acrílico preto fosco'],frost:['sw-frost','Adesivo jateado'],floor:['sw-floor','Adesivo de piso']};
 const items=[
- {c:'CV-01',t:'Frase “DISCIPLINA / Constrói resultados”',w:'Área de treino · parede lateral, acima dos espelhos',img:'img/cv01.jpg',d:'img/d01.jpg',s:[['Material','Acrílico preto fosco'],['Medida','1,87 × 0,36 m'],['Espessura','3 cm'],['Fonte','Montserrat']]},
- {c:'CV-02',t:'Frase “TRANSFORME / Esforço em evolução”',w:'Mezanino · parede da área de cardio',img:'img/cv02.jpg',d:'img/d02.jpg',s:[['Material','Acrílico preto fosco'],['Medida','2,23 × 0,48 m'],['Espessura','3 cm'],['Fonte','Montserrat']]},
- {c:'CV-03',t:'Logo da recepção',w:'Recepção · painel atrás do balcão',img:'img/cv03.jpg',d:'img/d03.jpg',s:[['Material','Acrílico'],['Acabamento','Dourado espelhado'],['Medida','até 1,70 × 0,55 m']],n:'Medida final definida no local.'},
- {c:'CV-04',t:'Logo da sala ADM',w:'Administração · parede verde',img:'img/cv04.jpg',d:'img/d04.jpg',s:[['Material','Acrílico'],['Acabamento','Dourado espelhado'],['Medida','1,13 × 0,27 m']]},
- {c:'CV-05',t:'Placas dos banheiros',w:'Portas dos banheiros feminino e masculino',img:'img/cv05.jpg',d:'img/d05.jpg',s:[['Material','Acrílico'],['Acabamento','Dourado espelhado'],['Medida','0,25 m'],['Quantidade','2 placas']]},
- {c:'CV-06',t:'Porta “DIRETORIA”',w:'Porta de vidro da administração',img:'img/cv06.jpg',d:'img/d06.jpg',s:[['Material','Adesivo jateado'],['Aplicação','No vidro']]},
- {c:'CV-07',t:'Passarela de passada',w:'Piso da área de treino',img:'img/cv07.jpg',d:'img/d07.jpg',s:[['Material','Adesivo de piso laminado'],['Cores','Marrom com laterais e setas douradas'],['Medida','7,87 × 0,60 m']]},
+ {c:'CV-01',t:'Frase “DISCIPLINA / Constrói resultados”',w:'Área de treino · parede lateral, acima dos espelhos',img:'img/cv01.jpg',d:'img/d01.jpg',s:[['Material','Acrílico preto fosco'],['Medida','1,87 × 0,36 m'],['Espessura','3 cm'],['Fonte','Montserrat']],
+  m:'black',sub:'Letras recortadas · 3 cm',hot:[[34,37]],tg:[44,6],a:[44,14]},
+ {c:'CV-02',t:'Frase “TRANSFORME / Esforço em evolução”',w:'Mezanino · parede da área de cardio',img:'img/cv02.jpg',d:'img/d02.jpg',s:[['Material','Acrílico preto fosco'],['Medida','2,23 × 0,48 m'],['Espessura','3 cm'],['Fonte','Montserrat']],
+  m:'black',sub:'Letras recortadas · 3 cm',hot:[[58,51]],tg:[3,64],a:[57,68]},
+ {c:'CV-03',t:'Logo da recepção',w:'Recepção · painel atrás do balcão',img:'img/cv03.jpg',d:'img/d03.jpg',s:[['Material','Acrílico'],['Acabamento','Dourado espelhado'],['Medida','até 1,70 × 0,55 m']],n:'Medida final definida no local.',
+  m:'gold',sub:'Logo recortado',hot:[[27,53]],tg:[4,68],a:[30,68]},
+ {c:'CV-04',t:'Logo da sala ADM',w:'Administração · parede verde',img:'img/cv04.jpg',d:'img/d04.jpg',s:[['Material','Acrílico'],['Acabamento','Dourado espelhado'],['Medida','1,13 × 0,27 m']],
+  m:'gold',sub:'Logo recortado',hot:[[72,59]],tg:[3,4],a:[57,12]},
+ {c:'CV-05',t:'Placas dos banheiros',w:'Portas dos banheiros feminino e masculino',img:'img/cv05.jpg',d:'img/d05.jpg',s:[['Material','Acrílico'],['Acabamento','Dourado espelhado'],['Medida','0,25 m'],['Quantidade','2 placas']],
+  m:'gold',sub:'Pictogramas fem. e masc.',hot:[[29,53],[40,53]],tg:[44,5],a:[44,13]},
+ {c:'CV-06',t:'Porta “DIRETORIA”',w:'Porta de vidro da administração',img:'img/cv06.jpg',d:'img/d06.jpg',s:[['Material','Adesivo jateado'],['Aplicação','No vidro']],
+  m:'frost',sub:'Texto aplicado no vidro',hot:[[82,48]],tg:[3,66],a:[57,70]},
+ {c:'CV-07',t:'Passarela de passada',w:'Piso da área de treino',img:'img/cv07.jpg',d:'img/d07.jpg',s:[['Material','Adesivo de piso laminado'],['Cores','Marrom com laterais e setas douradas'],['Medida','7,87 × 0,60 m']],
+  m:'floor',sub:'Marrom com setas douradas',hot:[[68,62]],tg:[3,60],a:[57,64]},
 ];
 document.getElementById('items').innerHTML=items.map(i=>`
  <article class="card reveal">
-  <div class="ph"><img src="${i.img}" alt="${i.t}" loading="lazy"><span class="code">${i.c}</span></div>
+  <div class="ph"><img src="${i.img}" alt="${i.t}" loading="lazy"><span class="code">${i.c}</span>
+   <svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none">${i.hot.map(([x,y])=>`<line x1="${x}" y1="${y}" x2="${i.a[0]}" y2="${i.a[1]}" vector-effect="non-scaling-stroke"/>`).join('')}</svg>
+   ${i.hot.map(([x,y])=>`<span class="hot" style="left:${x}%;top:${y}%"></span>`).join('')}
+   <div class="ctag" style="left:${i.tg[0]}%;top:${i.tg[1]}%"><span class="sw ${MAT[i.m][0]}"></span><div><div class="tk">Material</div><div class="tn">${MAT[i.m][1]}</div><div class="ts">${i.sub}</div></div></div></div>
   <div class="body"><h3>${i.t}</h3><div class="where">${i.w}</div>
    <dl>${i.s.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>
    ${i.n?`<div class="note">${i.n}</div>`:''}
    <div class="more"><button class="link" data-lb="${i.d}" data-cap="${i.c} · ${i.t.replace(/"/g,'&quot;')} - detalhe do projeto">Ver detalhe técnico →</button></div>
   </div></article>`).join('');
-const gal=[['g1.jpg','w2'],['g2.jpg','w2'],['g3.jpg','w3'],['g4.jpg','w3'],['g5.jpg','w3'],['g6.jpg','w2'],['cv01.jpg','w2']];
-document.getElementById('gal').innerHTML=gal.map(([f,c])=>`<button class="${c}" data-lb="img/${f}" data-cap="Projeto Obra Arq | Eng | Design"><img src="img/${f}" alt="Imagem do projeto" loading="lazy"></button>`).join('');
 
 /* intro + music */
 const intro=document.getElementById('intro'),music=document.getElementById('music'),snd=document.getElementById('snd');
