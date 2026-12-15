@@ -315,8 +315,8 @@ footer .logos .sep{width:1px;height:34px;background:#333}
   <div class="wrap">
     <div class="reveal">
       <div class="eyebrow dk">02 — Comunicação interna</div>
-      <h2>Sete peças que contam<br>a história do studio.</h2>
-      <p class="lead">Letras e logos recortados em acrílico, adesivos de piso e de vidro. Toque em “ver detalhe técnico” para abrir o desenho do projeto.</p>
+      <h2>Cinco peças que contam<br>a história do studio.</h2>
+      <p class="lead">Letras e logos recortados em acrílico. Toque em “ver detalhe técnico” para abrir o desenho do projeto.</p>
     </div>
     <div class="items" id="items"></div>
   </div>
@@ -336,7 +336,7 @@ footer .logos .sep{width:1px;height:34px;background:#333}
         <div class="tag"><img src="img/acm-dourado.jpg" alt="Amostra de ACM dourado metalizado" data-lb="img/acm-dourado.jpg" data-cap="Amostra da chapa - ACM dourado metalizado, 3 mm" style="width:84px;height:84px"><div><div class="tk">Material do logo</div><div class="tn">ACM dourado metalizado</div><div class="ts">Chapa 3 mm · acabamento fosco · letra caixa 5 cm</div></div></div>
       </div>
       <div class="body">
-        <span class="eyebrow">CV-08</span>
+        <span class="eyebrow">CV-06</span>
         <h3>Logo da fachada em letra caixa</h3>
         <p style="color:var(--g2);font-size:14px">Estrela, “SPAÇO VITA” e “STUDIO PERSONAL” em ACM, com 5 cm de avanço.</p>
         <dl>
@@ -347,7 +347,7 @@ footer .logos .sep{width:1px;height:34px;background:#333}
           <dt>Estrela</dt><dd>1,23 m de largura</dd>
           <dt>Instalação</dt><dd>Em altura, inclusa</dd>
         </dl>
-        <div style="margin-top:18px"><button class="link" data-lb="img/d08.jpg" data-cap="CV-08 · Logo em ACM - detalhe do projeto (prancha 12)">Ver detalhe técnico →</button></div>
+        <div style="margin-top:18px"><button class="link" data-lb="img/d08.jpg" data-cap="CV-06 · Logo em ACM - detalhe do projeto (prancha 12)">Ver detalhe técnico →</button></div>
         <p class="warn">Na área externa não usamos dourado espelhado: o dourado metalizado fosco resiste melhor ao sol e não reflete.</p>
       </div>
     </div>
@@ -366,19 +366,18 @@ footer .logos .sep{width:1px;height:34px;background:#333}
         <span class="chk">✓</span>
         <div class="k">Comunicação interna</div>
         <div class="price"><small>R$</small>7.800</div>
-        <div style="color:var(--g);font-size:14px">Itens CV-01 a CV-07 · instalação inclusa</div>
+        <div style="color:var(--g);font-size:14px">Itens CV-01 a CV-05 · instalação inclusa</div>
         <ul>
           <li>Frases “DISCIPLINA” e “TRANSFORME” em acrílico preto fosco</li>
           <li>Logos da recepção e da sala ADM em acrílico dourado espelhado</li>
           <li>Placas dos banheiros em acrílico dourado espelhado</li>
-          <li>Adesivo “DIRETORIA” no vidro e passarela de passada no piso</li>
         </ul>
       </button>
       <button class="opt on reveal" data-k="ext">
         <span class="chk">✓</span>
         <div class="k">Comunicação externa</div>
         <div class="price"><small>R$</small>6.900</div>
-        <div style="color:var(--g);font-size:14px">Item CV-08 · instalação em altura inclusa</div>
+        <div style="color:var(--g);font-size:14px">Item CV-06 · instalação em altura inclusa</div>
         <ul>
           <li>Estrela em letra caixa de ACM</li>
           <li>“SPAÇO VITA” e “STUDIO PERSONAL” em letra caixa de ACM</li>
@@ -468,10 +467,6 @@ const items=[
   m:'gold',sub:'Logo recortado',hot:[[72,59]],tg:[3,4],a:[57,12]},
  {c:'CV-05',t:'Placas dos banheiros',w:'Portas dos banheiros feminino e masculino',img:'img/cv05.jpg',d:'img/d05.jpg',s:[['Material','Acrílico'],['Acabamento','Dourado espelhado'],['Medida','0,25 m'],['Quantidade','2 placas']],
   m:'gold',sub:'Pictogramas fem. e masc.',hot:[[29,53],[40,53]],tg:[44,5],a:[44,13]},
- {c:'CV-06',t:'Porta “DIRETORIA”',w:'Porta de vidro da administração',img:'img/cv06.jpg',d:'img/d06.jpg',s:[['Material','Adesivo jateado'],['Aplicação','No vidro']],
-  m:'frost',sub:'Texto aplicado no vidro',hot:[[82,48]],tg:[3,66],a:[57,70]},
- {c:'CV-07',t:'Passarela de passada',w:'Piso da área de treino',img:'img/cv07.jpg',d:'img/d07.jpg',s:[['Material','Adesivo de piso laminado'],['Cores','Marrom com laterais e setas douradas'],['Medida','7,87 × 0,60 m']],
-  m:'floor',sub:'Marrom com setas douradas',hot:[[68,62]],tg:[3,60],a:[57,64]},
 ];
 document.getElementById('items').innerHTML=items.map(i=>`
  <article class="card reveal">
@@ -520,7 +515,7 @@ document.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{sel[o.dataset.k]=!se
 function wa(text){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(text),'_blank')}
 function approve(){
   if(!sel.int&&!sel.ext){document.getElementById('investimento').scrollIntoView();return}
-  const parts=[];if(sel.int)parts.push('Comunicação interna (CV-01 a CV-07) - '+fmt(PRICES.int));if(sel.ext)parts.push('Comunicação externa / fachada (CV-08) - '+fmt(PRICES.ext));
+  const parts=[];if(sel.int)parts.push('Comunicação interna (CV-01 a CV-05) - '+fmt(PRICES.int));if(sel.ext)parts.push('Comunicação externa / fachada (CV-06) - '+fmt(PRICES.ext));
   wa('Olá, Gustavo! Quero APROVAR a proposta de comunicação visual do Spaço Vita.\n\n'+parts.map(p=>'• '+p).join('\n')+'\n\nTotal: '+fmt(total(sel))+'\nPagamento: 50% de entrada e 50% na entrega e instalação.\n\nPodemos seguir?');
 }
 document.getElementById('approve').onclick=approve;
